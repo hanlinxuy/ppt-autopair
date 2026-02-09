@@ -1,0 +1,75 @@
+[project]
+name = "ppt-tracking"
+version = "0.1.0"
+description = "从多个源PPT中智能匹配与目标PPT各section相关的页面"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-pptx>=0.6.23",
+    "pandas>=2.0.0",
+    "openai>=1.0.0",
+    "numpy>=1.24.0",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "tqdm>=4.65.0",
+    "sentence-transformers>=2.2.0",
+    "Pillow>=10.0.0",
+    "python-multipart>=0.0.6",
+    "openpyxl>=3.1.5",
+    "streamlit>=1.30.0",
+    "faiss-cpu>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "SIM",    # flake8-simplify
+    "ARG",    # flake8-unused-arguments
+    "N",      # pep8-naming
+    "RUF",    # Ruff-specific rules
+]
+ignore = [
+    "D100",   # Missing docstring in public module
+    "D101",   # Missing docstring in public class
+    "D102",   # Missing docstring in public method
+    "D103",   # Missing docstring in public function
+    "D104",   # Missing docstring in public package
+    "D107",   # Missing docstring in __init__
+    "D203",   # 1 blank line required before class docstring (conflicts with D211)
+    "D213",   # Multi-line docstring summary should start at the second line (conflicts with D212)
+    "B008",   # Do not perform function calls in argument defaults
+    "C901",   # Function too complex
+    "SIM108", # Use ternary operator
+    "SIM113", # Use enumerate() for index variable
+    "ARG001", # Unused function argument
+    "ARG002", # Unused method argument
+    "RUF001", # String contains ambiguous Chinese character
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/**/*" = ["ARG", "S"]
+"test_*.py" = ["ARG", "S", "D"]
+"run.sh" = ["E", "F"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
